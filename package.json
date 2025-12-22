@@ -1,0 +1,33 @@
+{
+  "name": "ai-artistic-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI-assisted visual-narrative atlas production system",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "install:all": "npm install",
+    "dev": "npm run dev --workspaces",
+    "build": "npm run build --workspaces",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "local"
+  },
+  "keywords": [
+    "atlas",
+    "worldbuilding",
+    "ai",
+    "art-generation"
+  ],
+  "author": "",
+  "license": "UNLICENSED"
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-artistic-atlas.local/schemas/implementation-log.schema.json",
+  "title": "Implementation Log",
+  "description": "Structured log of implementation activities with anchor tracking",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "timestamp", "type", "summary"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^\\d{4}-\\d{2}-\\d{2}-\\d{3}$",
+        "description": "Entry ID in format YYYY-MM-DD-NNN (e.g., 2025-01-15-001)"
+      },
+      "timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "description": "ISO 8601 timestamp"
+      },
+      "type": {
+        "type": "string",
+        "enum": ["feature", "bugfix", "refactor", "docs", "decision", "anchor"],
+        "description": "Type of implementation entry"
+      },
+      "summary": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 500,
+        "description": "Brief summary of the entry"
+      },
+      "details": {
+        "type": "string",
+        "description": "Optional detailed description"
+      },
+      "anchors": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^A\\d{3}$",
+          "description": "Anchor code (e.g., A001, A042)"
+        },
+        "description": "Anchors affected by this entry"
+      },
+      "commits": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$",
+          "description": "Git commit hash"
+        },
+        "description": "Related git commits"
+      },
+      "related_adrs": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^ADR-\\d{3}$",
+          "description": "ADR reference (e.g., ADR-001)"
+        },
+        "description": "Related Architecture Decision Records"
+      },
+      "session_markers": {
+        "type": "object",
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Session start timestamp"
+          },
+          "end": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Session end timestamp"
+          }
+        },
+        "description": "Session time markers"
+      }
+    }
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://ai-artistic-atlas.local/schemas/current.schema.json",
+  "title": "Current Session State",
+  "description": "Tracks current development session state and checkpoints",
+  "type": "object",
+  "required": ["session", "last_checkpoint", "phase"],
+  "properties": {
+    "session": {
+      "type": "object",
+      "required": ["started", "checkpoints"],
+      "properties": {
+        "started": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Session start timestamp"
+        },
+        "checkpoints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timestamp"],
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "completed": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Tasks completed at this checkpoint"
+              },
+              "in_progress": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Tasks in progress at this checkpoint"
+              },
+              "anchors_modified": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^A\\d{3}$"
+                },
+                "description": "Anchors modified at this checkpoint"
+              }
+            }
+          },
+          "description": "Session checkpoints"
+        }
+      }
+    },
+    "last_checkpoint": {
+      "type": "object",
+      "required": ["timestamp"],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Completed tasks"
+        },
+        "in_progress": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Tasks in progress"
+        },
+        "next_steps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Planned next steps"
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Current blockers"
+        },
+        "anchors_in_progress": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^A\\d{3}$"
+          },
+          "description": "Anchors currently being worked on"
+        }
+      }
+    },
+    "phase": {
+      "type": "object",
+      "required": ["current", "name"],
+      "properties": {
+        "current": {
+          "type": "string",
+          "description": "Current project phase identifier"
+        },
+        "name": {
+          "type": "string",
+          "description": "Human-readable phase name"
+        }
+      }
+    }
+  }
+}
