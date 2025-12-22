@@ -2,13 +2,13 @@ export interface Region {
   id: string;
   name: string;
   description: string;
-  created_at: string;
-  updated_at: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CreateRegionDto {
   name: string;
-  description: string;
+  description?: string;
 }
 
 export interface UpdateRegionDto {
@@ -31,33 +31,35 @@ export enum AnchorStatus {
 
 export interface Anchor {
   id: string;
-  region_id: string;
+  code: string;
   name: string;
+  regionId: string;
+  baseNarrative: string;
+  loreConstants: Record<string, any>;
+  geographyConstants: Record<string, any>;
+  materialConstants: Record<string, any>;
+  moodAtmosphere: Record<string, any>;
   status: AnchorStatus;
-  lore_identity: string;
-  geographic_truth: string;
-  scale_relationships: string;
-  material_logic: string;
-  base_narrative: string;
-  created_at: string;
-  updated_at: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface CreateAnchorDto {
-  region_id: string;
+  code: string;
   name: string;
-  lore_identity: string;
-  geographic_truth: string;
-  scale_relationships: string;
-  material_logic: string;
-  base_narrative?: string;
+  regionId: string;
+  baseNarrative?: string;
+  loreConstants?: Record<string, any>;
+  geographyConstants?: Record<string, any>;
+  materialConstants?: Record<string, any>;
+  moodAtmosphere?: Record<string, any>;
 }
 
 export interface UpdateAnchorDto {
   name?: string;
-  lore_identity?: string;
-  geographic_truth?: string;
-  scale_relationships?: string;
-  material_logic?: string;
-  base_narrative?: string;
+  baseNarrative?: string;
+  loreConstants?: Record<string, any>;
+  geographyConstants?: Record<string, any>;
+  materialConstants?: Record<string, any>;
+  moodAtmosphere?: Record<string, any>;
 }
