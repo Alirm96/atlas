@@ -1,7 +1,8 @@
 # Multi-stage Dockerfile for React Frontend
 
 # Development stage
-FROM node:20-alpine AS development
+# Using Debian-based image instead of Alpine for better Rollup compatibility
+FROM node:20-slim AS development
 
 WORKDIR /app
 
@@ -9,7 +10,8 @@ WORKDIR /app
 COPY package*.json ./
 
 # Install dependencies
-RUN npm ci
+# Using npm install instead of npm ci due to optional dependencies issue with Alpine
+RUN npm install
 
 # Copy source code
 COPY . .
@@ -21,12 +23,12 @@ EXPOSE 5173
 CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
 
 # Build stage
-FROM node:20-alpine AS build
+FROM node:20-slim AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+RUN npm install
 
 COPY . .
 RUN npm run build
