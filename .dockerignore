@@ -1,0 +1,39 @@
+# Node modules
+node_modules
+npm-debug.log
+
+# Build outputs
+dist
+build
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage
+.nyc_output
+
+# Documentation
+docs
+*.md
+!README.md
+
+# Images (will be mounted as volume)
+images/sketches
+images/variants
