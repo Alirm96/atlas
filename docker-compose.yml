@@ -30,7 +30,7 @@ services:
     container_name: atlas-backend
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - NODE_ENV=development
       - DB_HOST=postgres
@@ -57,9 +57,9 @@ services:
     container_name: atlas-frontend
     restart: unless-stopped
     ports:
-      - "5173:5173"
+      - "5173:3000"
     environment:
-      - VITE_API_URL=http://localhost:3000
+      - VITE_API_URL=http://localhost:3001
     volumes:
       - ./frontend:/app
       - /app/node_modules
