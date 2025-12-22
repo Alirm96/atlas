@@ -29,7 +29,7 @@ Simple checklist tracking project progress.
 - ✅ React project structure
 - ✅ Component library foundation
 - ✅ Region/anchor management UI
-- 📋 Image gallery components
+- ✅ Image gallery components
 - 📋 Progressive funnel interface
 - 📋 Variant iteration UI
 - 📋 Portfolio selection UI
