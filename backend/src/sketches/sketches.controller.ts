@@ -59,4 +59,11 @@ export class SketchesController {
   ) {
     return this.sketchesService.markAsSelected(id, selected);
   }
+
+  @Post('bulk')
+  bulkUpdate(
+    @Body() bulkUpdateDto: { ids: string[]; data: UpdateSketchDto },
+  ) {
+    return this.sketchesService.bulkUpdate(bulkUpdateDto.ids, bulkUpdateDto.data);
+  }
 }

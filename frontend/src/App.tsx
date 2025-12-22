@@ -4,6 +4,7 @@ import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { RegionList } from './components/regions/RegionList';
 import { AnchorList } from './components/anchors/AnchorList';
 import { CreateRegionForm } from './components/regions/CreateRegionForm';
+import { SketchGallery } from './components/sketches/SketchGallery';
 import { Button } from './components/ui/Button';
 
 const queryClient = new QueryClient({
@@ -17,6 +18,7 @@ const queryClient = new QueryClient({
 
 function App() {
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>(null);
+  const [selectedAnchorId, setSelectedAnchorId] = useState<string | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
 
   return (
@@ -31,7 +33,7 @@ function App() {
         </header>
 
         <main className="max-w-7xl mx-auto px-4 py-8">
-          {!selectedRegionId ? (
+          {!selectedRegionId && !selectedAnchorId && (
             <div>
               <div className="flex justify-between items-center mb-6">
                 <h2 className="text-2xl font-semibold">Regions</h2>
@@ -50,7 +52,9 @@ function App() {
 
               <RegionList onSelectRegion={setSelectedRegionId} />
             </div>
-          ) : (
+          )}
+
+          {selectedRegionId && !selectedAnchorId && (
             <div>
               <div className="mb-6">
                 <Button
@@ -63,8 +67,23 @@ function App() {
               <h2 className="text-2xl font-semibold mb-6">Anchors</h2>
               <AnchorList
                 regionId={selectedRegionId}
-                onSelectAnchor={(id) => console.log('Selected anchor:', id)}
+                onSelectAnchor={setSelectedAnchorId}
               />
+            </div>
+          )}
+
+          {selectedAnchorId && (
+            <div>
+              <div className="mb-6">
+                <Button
+                  variant="secondary"
+                  onClick={() => setSelectedAnchorId(null)}
+                >
+                  ← Back to Anchors
+                </Button>
+              </div>
+              <h2 className="text-2xl font-semibold mb-6">Sketch Gallery</h2>
+              <SketchGallery anchorId={selectedAnchorId} />
             </div>
           )}
         </main>

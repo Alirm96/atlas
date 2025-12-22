@@ -90,4 +90,9 @@ export class SketchesService {
     sketch.selected = selected;
     return this.sketchesRepository.save(sketch);
   }
+
+  async bulkUpdate(ids: string[], updateSketchDto: UpdateSketchDto): Promise<Sketch[]> {
+    const updatePromises = ids.map((id) => this.update(id, updateSketchDto));
+    return Promise.all(updatePromises);
+  }
 }

@@ -63,3 +63,42 @@ export interface UpdateAnchorDto {
   materialConstants?: Record<string, any>;
   moodAtmosphere?: Record<string, any>;
 }
+
+export interface Sketch {
+  id: string;
+  anchorId: string;
+  imageUrl: string;
+  phase: string;
+  compositionCode?: string;
+  lightCode?: string;
+  paletteCode?: string;
+  styleCode?: string;
+  selectionStatus: 'pending' | 'selected' | 'rejected';
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface CreateSketchDto {
+  anchorId: string;
+  imageUrl: string;
+  phase: string;
+}
+
+export interface UpdateSketchDto {
+  compositionCode?: string;
+  lightCode?: string;
+  paletteCode?: string;
+  styleCode?: string;
+  selectionStatus?: 'pending' | 'selected' | 'rejected';
+  notes?: string;
+}
+
+export interface SketchFilters {
+  phase?: string;
+  compositionCodes?: string[];
+  lightCodes?: string[];
+  paletteCodes?: string[];
+  styleCodes?: string[];
+  selectionStatus?: 'selected' | 'rejected' | 'pending';
+}
