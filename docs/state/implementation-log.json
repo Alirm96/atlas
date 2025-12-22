@@ -44,5 +44,22 @@
       "start": "2025-12-22T09:45:00Z",
       "end": "2025-12-22T15:45:00Z"
     }
+  },
+  {
+    "id": "2025-12-22-003",
+    "timestamp": "2025-12-22T17:40:00Z",
+    "type": "fix",
+    "summary": "Fix Docker networking for frontend development access",
+    "details": "Resolved Docker container networking issues preventing frontend access. Configured Vite development server to listen on 0.0.0.0 instead of localhost, allowing connections from outside the container. Fixed port mappings in docker-compose.yml: frontend mapped to 5173:3000 (host:container) and backend to 3001:3000 to avoid port conflicts. Updated Vite proxy configuration to use internal Docker network address (backend:3000) for API calls. Development environment now fully accessible with frontend at localhost:5173 and backend API at localhost:3001.",
+    "anchors": [],
+    "commits": [
+      "56f15f3",
+      "3f215ac"
+    ],
+    "related_adrs": [],
+    "session_markers": {
+      "start": "2025-12-22T15:45:00Z",
+      "end": "2025-12-22T17:40:00Z"
+    }
   }
 ]
