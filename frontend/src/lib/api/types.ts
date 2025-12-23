@@ -102,3 +102,46 @@ export interface SketchFilters {
   styleCodes?: string[];
   selectionStatus?: 'selected' | 'rejected' | 'pending';
 }
+
+// Funnel types
+export interface FunnelState {
+  anchorId: string;
+  currentRound: 1 | 2 | 3 | 4;
+  round1Selections: string[]; // Composition codes
+  round2Selections: Record<string, string[]>; // Composition → Light codes
+  round3Selections: Record<string, string[]>; // "C#_L#" → Palette codes
+  round4Selections: string[]; // Final sketch IDs
+  progressMetrics: FunnelProgress;
+}
+
+export interface FunnelProgress {
+  currentRound: number;
+  round1Complete: boolean;
+  round2Complete: boolean;
+  round3Complete: boolean;
+  round4Complete: boolean;
+  totalSketchesGenerated: number;
+  finalVariantsSelected: number;
+}
+
+export interface GroupedSketches {
+  groupBy: 'composition' | 'light' | 'palette' | 'style';
+  groups: SketchGroup[];
+}
+
+export interface SketchGroup {
+  code: string; // e.g., "C1", "L3", "P5", "S7"
+  label: string; // e.g., "Aerial View", "Morning Light"
+  sketches: Sketch[];
+  selectedCount: number;
+  totalCount: number;
+}
+
+export interface GenerationJob {
+  jobId: string;
+  status: 'pending' | 'in_progress' | 'completed' | 'failed';
+  progress: number; // 0-100
+  totalSketches: number;
+  completedSketches: number;
+  errorMessage?: string;
+}

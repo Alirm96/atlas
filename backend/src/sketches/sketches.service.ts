@@ -95,4 +95,9 @@ export class SketchesService {
     const updatePromises = ids.map((id) => this.update(id, updateSketchDto));
     return Promise.all(updatePromises);
   }
+
+  async batchMarkSelected(ids: string[], selected: boolean): Promise<Sketch[]> {
+    const markPromises = ids.map((id) => this.markAsSelected(id, selected));
+    return Promise.all(markPromises);
+  }
 }

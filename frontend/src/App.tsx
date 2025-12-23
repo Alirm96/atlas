@@ -5,7 +5,11 @@ import { RegionList } from './components/regions/RegionList';
 import { AnchorList } from './components/anchors/AnchorList';
 import { CreateRegionForm } from './components/regions/CreateRegionForm';
 import { SketchGallery } from './components/sketches/SketchGallery';
+import { FunnelContainer } from './components/funnel/FunnelContainer';
 import { Button } from './components/ui/Button';
+import { useQuery } from '@tanstack/react-query';
+import { anchorsApi } from './lib/api/anchors';
+import { AnchorStatus } from './lib/api/types';
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,6 +24,22 @@ function App() {
   const [selectedRegionId, setSelectedRegionId] = useState<string | null>(null);
   const [selectedAnchorId, setSelectedAnchorId] = useState<string | null>(null);
   const [showCreateForm, setShowCreateForm] = useState(false);
+  const [view, setView] = useState<'funnel' | 'sketches'>('funnel');
+
+  // Fetch anchor details when selected
+  const { data: anchor } = useQuery({
+    queryKey: ['anchors', selectedAnchorId],
+    queryFn: () => anchorsApi.getById(selectedAnchorId!),
+    enabled: !!selectedAnchorId,
+  });
+
+  // Check if anchor is in funnel phase
+  const isFunnelPhase = anchor && [
+    AnchorStatus.FUNNEL_ROUND_1,
+    AnchorStatus.FUNNEL_ROUND_2,
+    AnchorStatus.FUNNEL_ROUND_3,
+    AnchorStatus.FUNNEL_ROUND_4,
+  ].includes(anchor.status);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -74,16 +94,60 @@ function App() {
 
           {selectedAnchorId && (
             <div>
-              <div className="mb-6">
+              <div className="mb-6 flex items-center justify-between">
                 <Button
                   variant="secondary"
                   onClick={() => setSelectedAnchorId(null)}
                 >
                   ← Back to Anchors
                 </Button>
+
+                {/* View Toggle (only show if in funnel phase) */}
+                {isFunnelPhase && (
+                  <div className="flex items-center space-x-2 bg-white rounded-lg border border-gray-200 p-1">
+                    <button
+                      onClick={() => setView('funnel')}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        view === 'funnel'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      Funnel Workflow
+                    </button>
+                    <button
+                      onClick={() => setView('sketches')}
+                      className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
+                        view === 'sketches'
+                          ? 'bg-blue-600 text-white'
+                          : 'text-gray-700 hover:bg-gray-100'
+                      }`}
+                    >
+                      All Sketches
+                    </button>
+                  </div>
+                )}
               </div>
-              <h2 className="text-2xl font-semibold mb-6">Sketch Gallery</h2>
-              <SketchGallery anchorId={selectedAnchorId} />
+
+              {/* Anchor Status Badge */}
+              {anchor && (
+                <div className="mb-4 flex items-center space-x-3">
+                  <h2 className="text-2xl font-semibold">{anchor.name}</h2>
+                  <span className="px-3 py-1 rounded-full text-sm font-medium bg-purple-100 text-purple-800">
+                    {anchor.status.replace(/_/g, ' ')}
+                  </span>
+                </div>
+              )}
+
+              {/* Content */}
+              {view === 'funnel' && isFunnelPhase ? (
+                <FunnelContainer anchorId={selectedAnchorId} />
+              ) : (
+                <>
+                  <h3 className="text-xl font-semibold mb-6">Sketch Gallery</h3>
+                  <SketchGallery anchorId={selectedAnchorId} />
+                </>
+              )}
             </div>
           )}
         </main>

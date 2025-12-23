@@ -9,6 +9,7 @@ import { AnchorsModule } from './anchors/anchors.module';
 import { SketchesModule } from './sketches/sketches.module';
 import { VariantsModule } from './variants/variants.module';
 import { SearchModule } from './search/search.module';
+import { FunnelModule } from './funnel/funnel.module';
 
 @Module({
   imports: [
@@ -42,6 +43,7 @@ import { SearchModule } from './search/search.module';
     SketchesModule,
     VariantsModule,
     SearchModule,
+    FunnelModule,
   ],
   controllers: [AppController],
   providers: [AppService],
